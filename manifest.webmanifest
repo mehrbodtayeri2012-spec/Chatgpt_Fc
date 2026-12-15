@@ -1,12 +1,17 @@
 {
-  "name": "ChatGPT FC 2.0",
+  "name": "ChatGPT FC",
   "short_name": "ChatGPT FC",
-  "lang": "fa",
-  "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101b2d",
-  "description": "بازی آفلاین مدیریت فوتبال"
+  "background_color": "#071b16",
+  "theme_color": "#071b16",
+  "description": "Football game prototype",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

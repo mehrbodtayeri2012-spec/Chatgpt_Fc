@@ -1,90 +1,51 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101b2d">
-<meta name="description" content="ChatGPT FC 2.0 - بازی آفلاین مدیریت فوتبال">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>ChatGPT FC 2.0</title>
-<style>
-:root{--bg:#0b1220;--panel:#131f33;--panel2:#1a2941;--line:#293a55;--text:#f4f7fb;--muted:#a9b8cc;--green:#32d583;--gold:#ffcc66;--red:#ff6b75;--blue:#69a8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#1d3b54 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
-header{padding:18px 16px 14px;background:#101b2d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:900;font-size:20px;letter-spacing:.3px}.brand span{color:var(--green)}.season{font-size:12px;color:var(--muted)}
-main{max-width:980px;margin:auto;padding:16px 13px 90px}.hero{background:linear-gradient(130deg,#173b39,#1b2b48 65%,#30284a);border:1px solid #31545a;border-radius:20px;padding:18px;margin-bottom:14px}.hero h1{font-size:22px;margin:0 0 7px}.hero p{margin:0;color:#d4e4ed;font-size:13px;line-height:1.8}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:19px;margin-top:6px}
-nav{display:flex;gap:7px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}nav button{white-space:nowrap;flex:0 0 auto;background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font:inherit;font-size:13px}nav button.active{background:#1b604c;color:white;border-color:#2d9d75}
-section.view{display:none}section.view.active{display:block}.section-title{font-size:17px;margin:8px 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.btn{border:0;border-radius:12px;padding:11px 14px;background:var(--green);color:#082116;font:inherit;font-weight:800;cursor:pointer}.btn.secondary{background:#263a58;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#612d3a;color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
-select,input{width:100%;padding:12px;background:#0d1728;color:var(--text);border:1px solid var(--line);border-radius:11px;font:inherit;margin-top:6px}label{font-size:12px;color:var(--muted);display:block;margin:10px 0}
-.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.team-choice{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px;text-align:right;color:var(--text);font:inherit}.team-choice.selected{border-color:var(--green);background:#173a36}.team-choice b{display:block;font-size:13px}.team-choice small{color:var(--muted)}
-.fixture{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px;margin:7px 0;font-size:13px}.score{font-weight:900;font-size:16px;white-space:nowrap}.pill{font-size:10px;color:var(--gold);border:1px solid #675431;border-radius:30px;padding:4px 7px}
-table{width:100%;border-collapse:collapse;font-size:12px;background:var(--panel);border-radius:14px;overflow:hidden}th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center}th{color:var(--muted);font-weight:600;background:#18263b}td.club{text-align:right;font-weight:700}.me{background:#174337}.pos{color:var(--green)}.negative{color:var(--red)}
-.player{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:11px 0}.player:last-child{border:0}.ovr{background:#203c5c;border-radius:9px;padding:6px 8px;font-weight:900}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#203b52;border:1px solid #45627f;color:white;padding:11px 16px;border-radius:12px;z-index:10;display:none;max-width:90%;font-size:13px}
-.empty{padding:22px;text-align:center;color:var(--muted);line-height:1.9}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-@media(min-width:650px){.team-grid{grid-template-columns:repeat(4,1fr)}.stats{grid-template-columns:repeat(4,1fr)}}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#071b16"><meta name="description" content="ChatGPT FC - football game prototype">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css"><title>ChatGPT FC</title>
 </head>
 <body>
-<header><div class="top"><div class="brand">CHATGPT <span>FC</span> 2.0</div><div class="season" id="seasonLabel">مدیریت فوتبال آفلاین</div></div></header>
+<header><div class="brand">CHATGPT <b>FC</b></div><div class="sub">THE BEAUTIFUL GAME</div></header>
 <main>
-<div class="hero"><h1>به دنیای مربیگری خوش اومدی ⚽</h1><p>یک فصل کامل ۳۸ هفته‌ای، جدول لیگ، نقل‌وانتقالات و شبیه‌سازی مسابقات. تمام اطلاعات روی همین دستگاه ذخیره می‌شود؛ برای این نسخه نیازی به اینترنت یا حساب کاربری نیست.</p></div>
-<div id="setup" class="card">
-<h2 class="section-title">شروع بازی جدید</h2>
-<p class="muted small">تیمت را از بین ۲۰ باشگاه انتخاب کن. بعد از شروع فصل، انتخاب تیم قفل می‌شود.</p>
-<div id="teamChoices" class="team-grid"></div>
-<div class="row" style="margin-top:14px"><span class="small muted" id="selectedTeamText">هنوز تیمی انتخاب نشده</span><button class="btn" id="startBtn" disabled>شروع فصل</button></div>
-</div>
-<div id="game" style="display:none">
-<div class="stats" id="stats"></div>
-<nav id="tabs">
-<button class="active" data-tab="home">خانه</button><button data-tab="table">جدول لیگ</button><button data-tab="fixtures">برنامه مسابقات</button><button data-tab="squad">ترکیب تیم</button><button data-tab="market">نقل‌وانتقالات</button><button data-tab="save">ذخیره و بازیابی</button>
-</nav>
-<section id="home" class="view active">
-<h2 class="section-title">داشبورد مربی</h2><div class="card" id="nextMatch"></div>
-<div class="row" style="margin:12px 0"><button class="btn" id="playBtn">انجام مسابقه بعدی</button><button class="btn secondary" id="skipBtn">هفته بعد (شبیه‌سازی)</button></div>
-<div class="card"><div class="row"><b>آخرین نتیجه</b><span class="muted small" id="lastRound">هنوز مسابقه‌ای انجام نشده</span></div><div id="lastResults" class="small muted" style="margin-top:10px">با شروع فصل، نتایج اینجا نمایش داده می‌شوند.</div></div>
+<section id="home" class="screen active">
+ <div class="hero"><div class="eyebrow">نسخه موبایلی آزمایشی</div><h1>وقت فوتباله.</h1><p>به اولین نسخه قابل نصب ChatGPT FC خوش آمدی.</p></div>
+ <button class="mainbtn" id="kickBtn">⚽ بازی سریع · KICK OFF</button>
+ <button class="mainbtn secondary" id="careerBtn">🏆 کریر مود · CAREER</button>
+ <div class="notice">نسخه 0.2 · نمونه سه‌بعدی اولیه</div>
 </section>
-<section id="table" class="view"><h2 class="section-title">جدول لیگ برتر</h2><div id="tableWrap"></div></section>
-<section id="fixtures" class="view"><h2 class="section-title">برنامه ۳۸ هفته‌ای</h2><label>انتخاب هفته<select id="weekSelect"></select></label><div id="fixturesWrap"></div></section>
-<section id="squad" class="view"><h2 class="section-title">ترکیب تیم</h2><div class="card"><div class="row"><b id="squadTeam"></b><span class="pill" id="teamRating"></span></div><div id="squadList"></div></div></section>
-<section id="market" class="view"><h2 class="section-title">بازار نقل‌وانتقالات</h2><div class="card"><div class="row"><b>بودجه نقل‌وانتقالات</b><strong id="budgetText" class="pos"></strong></div><p class="muted small">بازیکنان این بازار از فهرست ثابت بازی انتخاب می‌شوند؛ نام دلخواه و بازیکن ساختگی قابل ثبت نیست.</p><div id="marketList"></div></div></section>
-<section id="save" class="view"><h2 class="section-title">ذخیره و بازیابی</h2><div class="card"><p class="muted small">بازی به‌صورت خودکار روی همین مرورگر ذخیره می‌شود. برای انتقال ذخیره به گوشی دیگر، فایل پشتیبان بگیر.</p><div class="two"><button class="btn" id="exportBtn">دریافت فایل ذخیره</button><label class="btn secondary" style="text-align:center;cursor:pointer">بازیابی فایل<input type="file" id="importFile" accept=".json,application/json" style="display:none"></label></div><button class="btn danger" id="newGameBtn" style="width:100%;margin-top:12px">شروع بازی جدید (پاک‌کردن ذخیره)</button></div></section>
-</div>
-</main><div class="toast" id="toast"></div>
-<script>
-const CLUBS=["آرسنال","استون ویلا","بورنموث","برنتفورد","برایتون","برنلی","چلسی","کریستال پالاس","اورتون","فولهام","لیدز یونایتد","لیورپول","منچسترسیتی","منچستریونایتد","نیوکاسل","ناتینگهام فارست","ساندرلند","تاتنهام","وستهم","ولورهمپتون"];
-const POWER=[86,82,77,78,79,74,85,78,77,78,75,87,89,85,83,78,74,82,78,76];
-const PLAYER_NAMES=["آرمان رضایی","پارسا محمدی","سامان کریمی","امیرحسین نوری","آراد حسینی","مهدی احمدی","علی مرادی","بردیا کاظمی","کیان صادقی","ماهان یوسفی","دانیال رستمی","اشکان جعفری","رایان حیدری","متین شریفی","نیما اکبری","سینا رحمانی","محمدطاها امینی","ایلیا موسوی","آبتین قاسمی","طاها غلامی","یاسین نادری","آرین بهرامی","اشکان فلاح","پارسا زمانی","سامیار توکلی","آریا رفیعی","امیررضا صادقی","مبین شمس","کیارش حاتمی","عرفان مرادی"];
-const POS=["دروازه‌بان","مدافع","مدافع","مدافع","مدافع","هافبک","هافبک","هافبک","مهاجم","مهاجم","مهاجم"];
-const MARKET_NAMES=["لوکا مارتینز","دیوید سانتوس","نیکو آلوارز","مارکو روسی","الکس مورنو","ژولین دوبوا","ماتیاس وبر","آندره سیلوا","توماس اشمیت","رافائل کاستا","بن ویلیامز","مکسیم پتروف","گابریل لیما","فلیپه سوزا","اولیور کلارک","آنتونیو کونته","جک میلر","مارتین نوواک"];
-let selected=-1, state=null;
-const $=id=>document.getElementById(id);
-function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2400)}
-function rng(a,b){return Math.floor(Math.random()*(b-a+1))+a}
-function makePlayers(power, prefix){return POS.map((p,i)=>({id:prefix+"-"+i,name:PLAYER_NAMES[(i+power)%PLAYER_NAMES.length],pos:p,ovr:Math.max(60,Math.min(94,power+rng(-9,5)-(i===0?2:0))),value:0})).map(x=>({...x,value:Math.max(2,Math.round((x.ovr-48)*1.15))}))}
-function roundRobin(ids){let arr=[...ids], rounds=[];for(let r=0;r<19;r++){let games=[];for(let i=0;i<10;i++){let a=arr[i],b=arr[19-i];if(r%2===1)[a,b]=[b,a];games.push([a,b])}rounds.push(games);arr=[arr[0],arr[19],...arr.slice(1,19)]}return rounds.concat(rounds.map(g=>g.map(([a,b])=>[b,a])))}
-function newState(teamId){let teams=CLUBS.map((name,i)=>({id:i,name,power:POWER[i],budget:i===teamId?120:35,players:makePlayers(POWER[i],"t"+i)}));let rounds=roundRobin(teams.map(t=>t.id));let fixtures=rounds.map((games,w)=>games.map((g,k)=>({id:w*10+k,week:w+1,home:g[0],away:g[1],played:false,homeGoals:null,awayGoals:null}))).flat();return {version:2,teamId,week:1,teams,fixtures,playersMarket:MARKET_NAMES.map((name,i)=>({id:"m"+i,name,pos:["مهاجم","هافبک","مدافع","دروازه‌بان"][i%4],ovr:72+(i*7%18),value:Math.round((72+(i*7%18)-48)*1.7),sold:false})),history:[],created:new Date().toISOString()}}
-function save(){if(state)localStorage.setItem("chatgptfc2-save",JSON.stringify(state))}
-function load(){try{let s=JSON.parse(localStorage.getItem("chatgptfc2-save"));if(s&&s.version===2&&s.teams?.length===20&&s.fixtures?.length===380){state=s;return true}}catch(e){}return false}
-function initSetup(){ $("teamChoices").innerHTML=CLUBS.map((n,i)=>`<button class="team-choice" data-team="${i}"><b>${n}</b><small>قدرت تیم: ${POWER[i]}</small></button>`).join("");document.querySelectorAll(".team-choice").forEach(b=>b.onclick=()=>{selected=+b.dataset.team;document.querySelectorAll(".team-choice").forEach(x=>x.classList.toggle("selected",x===b));$("selectedTeamText").textContent="تیم انتخابی: "+CLUBS[selected];$("startBtn").disabled=false});}
-function start(){state=newState(selected);save();render();toast("فصل جدید شروع شد!")}
-function render(){if(!state)return;$("setup").style.display="none";$("game").style.display="block";$("seasonLabel").textContent="فصل ۲۰۲۶/۲۷";let t=state.teams[state.teamId];let played=state.fixtures.filter(f=>f.played&& (f.home===state.teamId||f.away===state.teamId));let wins=0,draws=0,loss=0;played.forEach(f=>{let h=f.home===state.teamId;let a=h?f.homeGoals:f.awayGoals,b=h?f.awayGoals:f.homeGoals;if(a>b)wins++;else if(a===b)draws++;else loss++});$("stats").innerHTML=[["هفته",state.week>38?"پایان فصل":state.week+"/۳۸"],["بودجه",t.budget+"M €"],["بازی‌ها",played.length+"/۳۸"],["برد / مساوی / باخت",`${wins} / ${draws} / ${loss}`]].map(x=>`<div class="stat"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join("");renderHome();renderTable();renderFixtures();renderSquad();renderMarket();save()}
-function simulate(f){let h=state.teams[f.home],a=state.teams[f.away];let hg=rng(0,3)+Math.max(0,Math.round((h.power-a.power)/18))+ (Math.random()<.24?1:0);let ag=rng(0,3)+Math.max(0,Math.round((a.power-h.power)/22));hg=Math.min(6,hg);ag=Math.min(6,ag);f.homeGoals=hg;f.awayGoals=ag;f.played=true;let apply=(team,gf,ga)=>{team.gf=(team.gf||0)+gf;team.ga=(team.ga||0)+ga;team.pts=(team.pts||0)+(gf>ga?3:gf===ga?1:0);team.w=(team.w||0)+(gf>ga?1:0);team.d=(team.d||0)+(gf===ga?1:0);team.l=(team.l||0)+(gf<ga?1:0)};apply(h,hg,ag);apply(a,ag,hg);return `${h.name} ${hg} - ${ag} ${a.name}`}
-function simulateWeek(){if(state.week>38){toast("فصل به پایان رسیده است.");return}let games=state.fixtures.filter(f=>f.week===state.week&&!f.played);let lines=games.map(simulate);state.history.push({week:state.week,lines});state.week++;save();render();$("lastRound").textContent="هفته "+(state.week-1);$("lastResults").innerHTML=lines.map(x=>`<div style="padding:5px 0">${x}</div>`).join("");if(state.week===39)toast("فصل تمام شد! جدول نهایی آماده است.");else toast("هفته "+(state.week-1)+" شبیه‌سازی شد")}
-function renderHome(){let f=state.fixtures.find(x=>x.week===state.week&&(x.home===state.teamId||x.away===state.teamId));if(!f){$("nextMatch").innerHTML="<b>فصل به پایان رسیده است 🏆</b><p class='muted small'>جدول نهایی را در بخش جدول لیگ ببین.</p>";$("playBtn").disabled=$("skipBtn").disabled=true;return}$("playBtn").disabled=$("skipBtn").disabled=false;let home=f.home===state.teamId; $("nextMatch").innerHTML=`<div class="row"><span class="pill">هفته ${state.week} از ۳۸</span><span class="muted small">${home?"میزبان":"میهمان"}</span></div><div style="display:flex;justify-content:space-around;align-items:center;padding:18px 0;font-weight:900"><span>${state.teams[f.home].name}</span><span style="color:var(--gold)">VS</span><span>${state.teams[f.away].name}</span></div><div class="muted small" style="text-align:center">با زدن «انجام مسابقه بعدی»، تمام ۱۰ مسابقه این هفته شبیه‌سازی می‌شوند.</div>`}
-function standings(){let rows=state.teams.map(t=>({...t,pts:t.pts||0,gf:t.gf||0,ga:t.ga||0,w:t.w||0,d:t.d||0,l:t.l||0}));return rows.sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf)}
-function renderTable(){let rows=standings();$("tableWrap").innerHTML=`<table><thead><tr><th>#</th><th style="text-align:right">باشگاه</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody>${rows.map((t,i)=>`<tr class="${t.id===state.teamId?"me":""}"><td>${i+1}</td><td class="club">${t.name}</td><td>${t.w+t.d+t.l}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf-t.ga}</td><td><b>${t.pts}</b></td></tr>`).join("")}</tbody></table>`}
-function renderFixtures(){let sel=$("weekSelect");if(!sel.options.length){sel.innerHTML=Array.from({length:38},(_,i)=>`<option value="${i+1}">هفته ${i+1}</option>`).join("")}sel.value=Math.min(state.week,38);let w=+sel.value;let fs=state.fixtures.filter(f=>f.week===w);$("fixturesWrap").innerHTML=fs.map(f=>`<div class="fixture"><span>${state.teams[f.home].name}</span><span class="score">${f.played?f.homeGoals+" - "+f.awayGoals:"—"}</span><span>${state.teams[f.away].name}</span></div>`).join("")}
-function renderSquad(){let t=state.teams[state.teamId];$("squadTeam").textContent=t.name;$("teamRating").textContent="قدرت "+t.power;$("squadList").innerHTML=t.players.map(p=>`<div class="player"><div><b>${p.name}</b><div class="muted small">${p.pos} · ارزش ${p.value}M €</div></div><span class="ovr">${p.ovr}</span></div>`).join("")}
-function renderMarket(){let t=state.teams[state.teamId];$("budgetText").textContent=t.budget+" میلیون یورو";$("marketList").innerHTML=state.playersMarket.filter(p=>!p.sold).map(p=>`<div class="player"><div><b>${p.name}</b><div class="muted small">${p.pos} · قیمت ${p.value}M €</div></div><div class="row"><span class="ovr">${p.ovr}</span><button class="btn secondary" data-buy="${p.id}" style="padding:8px 10px">خرید</button></div></div>`).join("")||"<p class='muted small'>بازیکن آزادی در بازار باقی نمانده است.</p>";document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy))}
-function buy(id){let p=state.playersMarket.find(x=>x.id===id),t=state.teams[state.teamId];if(!p||p.sold)return;if(t.budget<p.value){toast("بودجه کافی نیست.");return}if(t.players.length>=25){toast("فهرست تیم به سقف ۲۵ بازیکن رسیده.");return}t.budget-=p.value;p.sold=true;t.players.push({...p,id:"bought-"+p.id});t.power=Math.min(95,Math.round((t.power*11+p.ovr)/12));save();render();toast(p.name+" به تیم اضافه شد!")}
-function exportSave(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ChatGPT-FC-save.json";a.click();URL.revokeObjectURL(a.href)}
-function importSave(file){let r=new FileReader();r.onload=()=>{try{let s=JSON.parse(r.result);if(s.version!==2||s.teams?.length!==20||s.fixtures?.length!==380)throw 0;state=s;save();render();toast("فایل ذخیره با موفقیت بازیابی شد.")}catch(e){toast("این فایل ذخیره معتبر ChatGPT FC 2.0 نیست.")}};r.readAsText(file)}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("section.view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});
-$("startBtn").onclick=start;$("playBtn").onclick=simulateWeek;$("skipBtn").onclick=simulateWeek;$("weekSelect").onchange=renderFixtures;$("exportBtn").onclick=exportSave;$("importFile").onchange=e=>{if(e.target.files[0])importSave(e.target.files[0])};$("newGameBtn").onclick=()=>{if(confirm("ذخیره فعلی پاک شود و بازی جدید شروع شود؟")){localStorage.removeItem("chatgptfc2-save");state=null;selected=-1;$("game").style.display="none";$("setup").style.display="block";$("startBtn").disabled=true;$("selectedTeamText").textContent="هنوز تیمی انتخاب نشده";initSetup();toast("ذخیره پاک شد.")}};
-initSetup();if(load())render();
-</script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+<section id="setup" class="screen">
+ <h2>انتخاب مسابقه</h2>
+ <label>تیم میزبان<select id="homeTeam"></select></label>
+ <div class="versus">VS</div>
+ <label>تیم مهمان<select id="awayTeam"></select></label>
+ <button class="mainbtn" id="playBtn">شروع مسابقه</button>
+ <button class="textbtn back">بازگشت</button>
+</section>
+<section id="career" class="screen">
+ <h2>کریر مود</h2><p class="muted">انتخاب باشگاه برای شروع مسیر قهرمانی</p>
+ <label>باشگاه<select id="careerTeam"></select></label>
+ <div class="careerbox"><div>بودجه اولیه <b>€100M</b></div><div>فصل <b>2026/27</b></div><div>هدف <b>قهرمانی لیگ</b></div></div>
+ <button class="mainbtn" id="careerStart">شروع کریر</button>
+ <button class="textbtn back">بازگشت</button>
+ <p id="careerMsg" class="muted"></p>
+</section>
+<section id="match" class="screen match">
+ <div class="scorebar"><span id="labelHome">BAR</span><strong id="score">0 - 0</strong><span id="labelAway">RMA</span></div>
+ <div id="view3d"></div>
+ <div class="matchbottom"><span id="timer">00:00</span><span id="hint">برای حرکت از کنترل‌ها استفاده کن</span></div>
+ <div class="controls">
+  <div class="dpad">
+   <button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
+  </div>
+  <button id="shoot" class="shoot">شوت ⚡</button>
+ </div>
+ <button class="textbtn" id="exitMatch">خروج از مسابقه</button>
+</section>
+</main>
+<footer>CHATGPT FC <span>•</span> FAN-MADE PROTOTYPE</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
 </body></html>
