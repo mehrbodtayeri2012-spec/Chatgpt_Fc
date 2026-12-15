@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <title>ChatGPT FC 3.0 | Football Career</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">FC</div><div><strong>ChatGPT FC <span>3.0</span></strong><small>FOOTBALL CAREER MANAGER</small></div></div>
+      <div class="top-actions"><span class="season-pill" id="seasonLabel">فصل ۲۰۲۶/۲۷</span><button class="btn ghost" id="saveBtn">ذخیره بازی</button></div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="club-mini"><div class="club-badge" id="clubBadge">🔵🔴</div><div><b id="clubNameSide">FC Barcelona</b><small>مدیر و سرمربی</small></div></div>
+        <nav id="nav">
+          <button class="nav-btn active" data-view="dashboard">▦ <span>داشبورد</span></button>
+          <button class="nav-btn" data-view="squad">♟ <span>ترکیب تیم</span></button>
+          <button class="nav-btn" data-view="league">🏆 <span>جدول لیگ</span></button>
+          <button class="nav-btn" data-view="fixtures">📅 <span>برنامه مسابقات</span></button>
+          <button class="nav-btn" data-view="market">⇄ <span>نقل‌وانتقالات</span></button>
+          <button class="nav-btn" data-view="finance">€ <span>مدیریت مالی</span></button>
+          <button class="nav-btn" data-view="news">▤ <span>مرکز اخبار</span></button>
+        </nav>
+        <div class="sidebar-bottom"><small>نسخه آفلاین قابل‌گسترش</small><span class="status-dot">● ذخیره محلی فعال</span></div>
+      </aside>
+      <main class="main">
+        <div class="welcome-row"><div><p class="eyebrow">CAREER MODE / SEASON 01</p><h1 id="pageTitle">داشبورد باشگاه</h1><p class="muted" id="pageSubtitle">همه‌چیز برای شروع یک فصل بزرگ آماده است.</p></div><button class="btn primary" id="nextMatchBtn">▶ شبیه‌سازی هفته بعد</button></div>
+        <section id="viewRoot"></section>
+        <footer>ChatGPT FC 3.0 • نسخه اولیه قابل‌بازی • اطلاعات بازیکنان و باشگاه‌ها نمونه هستند</footer>
+      </main>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="database.js"></script><script src="storage.js"></script><script src="match-engine.js"></script><script src="career.js"></script><script src="transfer-market.js"></script><script src="app.js"></script>
+</body>
+</html>
